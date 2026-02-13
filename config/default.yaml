@@ -1,0 +1,43 @@
+# ControlNet Guided Generation - Default Configuration
+#
+# This file contains default parameters for ControlNet-guided image generation.
+# Override any parameter via command-line arguments.
+
+# Model Configuration
+model:
+  base_model_id: "stable-diffusion-v1-5/stable-diffusion-v1-5"
+  controlnet_model_ids:
+    - "lllyasviel/sd-controlnet-canny"
+  scheduler: null  # Use pipeline default, or set to e.g. "UniPCMultistepScheduler"
+  torch_dtype: "float16"
+  enable_cpu_offload: true
+
+# Conditioning Configuration
+conditioning:
+  type: "canny"  # Options: canny, depth, none
+  # Canny-specific parameters
+  canny_low_threshold: 100
+  canny_high_threshold: 200
+
+# ControlNet Guidance Parameters
+guidance:
+  controlnet_conditioning_scale: 1.0  # Strength of ControlNet influence (0.0-2.0)
+  control_guidance_start: 0.0         # When ControlNet starts (0.0 = beginning)
+  control_guidance_end: 1.0           # When ControlNet stops (1.0 = end)
+  guess_mode: false                   # ControlNet without text conditioning
+
+# Generation Parameters
+generation:
+  num_inference_steps: 30
+  guidance_scale: 7.5
+  negative_prompt: "low quality, blurry, distorted, deformed"
+  width: 512
+  height: 512
+  num_images: 1
+  seed: null  # Set to an integer for reproducible results
+
+# Output Configuration
+output:
+  output_dir: "outputs"
+  save_conditioning: true
+  save_grid: false

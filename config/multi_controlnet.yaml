@@ -1,0 +1,34 @@
+# Multi-ControlNet Configuration Example
+#
+# Demonstrates using multiple ControlNets simultaneously for
+# combined spatial control (e.g., edges + depth).
+
+model:
+  base_model_id: "stable-diffusion-v1-5/stable-diffusion-v1-5"
+  controlnet_model_ids:
+    - "lllyasviel/sd-controlnet-canny"
+    - "lllyasviel/sd-controlnet-depth"
+  torch_dtype: "float16"
+  enable_cpu_offload: true
+
+# Each ControlNet gets its own scale and guidance range
+guidance:
+  controlnet_conditioning_scale:
+    - 0.7  # Canny: moderate structural influence
+    - 0.5  # Depth: lighter depth influence
+  control_guidance_start:
+    - 0.0
+    - 0.0
+  control_guidance_end:
+    - 0.8  # Canny: stop at 80% for creative freedom in final steps
+    - 1.0  # Depth: apply throughout
+  guess_mode: false
+
+generation:
+  num_inference_steps: 30
+  guidance_scale: 7.5
+  negative_prompt: "low quality, blurry, distorted"
+  width: 512
+  height: 512
+  num_images: 4
+  seed: 42
